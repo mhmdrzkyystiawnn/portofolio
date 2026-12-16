@@ -53,7 +53,7 @@ function FeaturedCard({ project, index }: { project: ProjectMeta; index: number 
 
           <div className="project-featured__actions">
             <Link href={`/projects/${project.slug}`} className="btn">
-              lihat detail
+              view details
             </Link>
             {project.link && (
               <a
@@ -62,7 +62,7 @@ function FeaturedCard({ project, index }: { project: ProjectMeta; index: number 
                 rel="noopener noreferrer"
                 className="btn btn-ghost"
               >
-                kunjungi situs →
+                visit site →
               </a>
             )}
           </div>
@@ -155,12 +155,12 @@ function ProjectCard({ project, index }: { project: ProjectMeta; index: number }
 
 // ── Halaman utama ─────────────────────────────────────────────
 export default function ProjectsListClient({ projects }: { projects: ProjectMeta[] }) {
-  const allTypes   = ['semua', ...Array.from(new Set(projects.map(p => p.type)))]
-  const [filter, setFilter] = useState('semua')
+  const allTypes   = ['all', ...Array.from(new Set(projects.map(p => p.type)))]
+  const [filter, setFilter] = useState('all')
 
   const featured    = projects.filter(p => p.featured)
   const nonFeatured = projects.filter(p => !p.featured)
-  const filtered    = filter === 'semua'
+  const filtered    = filter === 'all'
     ? nonFeatured
     : nonFeatured.filter(p => p.type === filter)
 
@@ -170,7 +170,7 @@ export default function ProjectsListClient({ projects }: { projects: ProjectMeta
       <section className="projects-page__hero">
         <div className="container">
           <motion.p className="label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.2 }}>
-            project — hasil belajar dan eksperimen
+            projects — lessons and experiments
           </motion.p>
           <motion.div
             className="projects-page__hero-line"
@@ -180,10 +180,10 @@ export default function ProjectsListClient({ projects }: { projects: ProjectMeta
           />
           <div className="projects-page__hero-row">
             <motion.h1 className="display" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] as const }}>
-              project &amp;<br /><em className="display-italic">eksperimen.</em>
+              projects &amp;<br /><em className="display-italic">experiments.</em>
             </motion.h1>
             <motion.p className="projects-page__hero-sub" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }}>
-              {projects.length} project — website, REST API,<br />dan tooling untuk belajar serta menyelesaikan masalah nyata.
+              {projects.length} projects — websites, REST APIs,<br />and tooling built to learn and solve real problems.
             </motion.p>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function ProjectsListClient({ projects }: { projects: ProjectMeta
         <section className="projects-page__featured">
           <div className="container">
             <motion.p className="label projects-page__section-label" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.8 }}>
-              — pilihan utama
+              — featured
             </motion.p>
             <div className="projects-page__featured-list">
               {featured.map((p, i) => (
@@ -208,8 +208,8 @@ export default function ProjectsListClient({ projects }: { projects: ProjectMeta
         <section className="projects-page__all">
           <div className="container">
             <div className="projects-page__filter-row">
-              <p className="label projects-page__section-label">— lainnya</p>
-              <div className="projects-page__filters" role="group" aria-label="filter project">
+              <p className="label projects-page__section-label">— others</p>
+              <div className="projects-page__filters" role="group" aria-label="project filter">
                 {allTypes.map(type => (
                   <button
                     key={type}
@@ -227,7 +227,7 @@ export default function ProjectsListClient({ projects }: { projects: ProjectMeta
               ))}
               {filtered.length === 0 && (
                 <p className="label" style={{ color: 'var(--color-ink-500)', padding: '2rem 0' }}>
-                  tidak ada project dengan filter ini.
+                  no projects match this filter.
                 </p>
               )}
             </div>

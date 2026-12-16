@@ -10,10 +10,10 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const NAV_LINKS = [
-  { href: '/',         label: 'home',    num: '00' },
-  { href: '/about',    label: 'tentang', num: '01' },
-  { href: '/projects', label: 'project', num: '02' },
-  { href: '/contact',  label: 'kontak',  num: '03' },
+  { href: '/',         label: 'home',     num: '00' },
+  { href: '/about',    label: 'about',    num: '01' },
+  { href: '/projects', label: 'projects', num: '02' },
+  { href: '/contact',  label: 'contact',  num: '03' },
 ]
 
 // Spring config — lembut, sedikit overshoot
@@ -94,7 +94,7 @@ export default function Navbar() {
         transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
       >
         {/* Logo */}
-        <Link href="/" className="navbar__logo" aria-label="kembali ke homepage">
+        <Link href="/" className="navbar__logo" aria-label="back to homepage">
           <motion.span
             className="navbar__logo-serif"
             whileHover={{ skewX: -6 }}
@@ -111,7 +111,7 @@ export default function Navbar() {
           className="navbar__links-wrap"
           style={{ x }}
         >
-          <nav className="navbar__links" aria-label="navigasi utama">
+          <nav className="navbar__links" aria-label="main navigation">
             {NAV_LINKS.map(({ href, label, num }) => {
               const active = pathname === href
               return (
@@ -149,7 +149,7 @@ export default function Navbar() {
             pointerEvents: scrolled ? 'none' : 'auto',
           }}
         >
-          kontak saya
+          contact me
           <span className="navbar__cta-dot" aria-hidden="true" />
         </motion.a>
 
@@ -157,7 +157,7 @@ export default function Navbar() {
         <button
           className={`navbar__burger${menuOpen ? ' navbar__burger--open' : ''}`}
           onClick={() => setMenuOpen(v => !v)}
-          aria-label={menuOpen ? 'tutup menu' : 'buka menu'}
+          aria-label={menuOpen ? 'close menu' : 'open menu'}
           aria-expanded={menuOpen}
         >
           <span className="navbar__burger-line" />
@@ -190,13 +190,13 @@ export default function Navbar() {
                 <button
                   className="mobile-menu__close"
                   onClick={() => setMenuOpen(false)}
-                  aria-label="tutup menu"
+                  aria-label="close menu"
                 >
                   <span /><span />
                 </button>
               </div>
 
-              <nav className="mobile-menu__nav" aria-label="navigasi mobile">
+              <nav className="mobile-menu__nav" aria-label="mobile navigation">
                 {NAV_LINKS.map(({ href, label, num }, i) => {
                   const active = pathname === href
                   return (
@@ -228,7 +228,7 @@ export default function Navbar() {
               <div className="mobile-menu__footer">
                 <div className="divider-short" />
                 <p className="label" style={{ color: 'var(--color-ink-600)', marginTop: '1rem' }}>
-                  portofolio — {new Date().getFullYear()}
+                  portfolio — {new Date().getFullYear()}
                 </p>
                 <a href="mailto:mhmdddrzkyyyy@gmail.com" className="mobile-menu__email label">
                   mhmdddrzkyyyy@gmail.com

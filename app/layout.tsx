@@ -24,10 +24,10 @@ export const metadata: Metadata = {
     default: 'Rizky Setiawan — Web Developer',
     template: '%s · Rizky Setiawan',
   },
-  description: 'Portofolio web developer — project, keahlian, dan pengalaman.',
+  description: 'Web developer portfolio — projects, skills, and experience.',
   openGraph: {
     title: 'Rizky Setiawan — Web Developer',
-    description: 'Portofolio web developer — project, keahlian, dan pengalaman.',
+    description: 'Web developer portfolio — projects, skills, and experience.',
     type: 'website',
   },
   verification: {
@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" className={`${cormorant.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${spaceMono.variable}`}>
       <body>
         <CustomCursor />
         <Navbar />

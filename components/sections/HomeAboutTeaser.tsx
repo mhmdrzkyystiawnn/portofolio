@@ -32,7 +32,7 @@ export default function HomeAboutTeaser() {
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              tentang
+              about
             </motion.p>
 
             <motion.h2
@@ -41,8 +41,8 @@ export default function HomeAboutTeaser() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              Belajar lewat<br />
-              <em className="display-italic">membangun.</em>
+              Learning by<br />
+              <em className="display-italic">building.</em>
             </motion.h2>
 
             <motion.p
@@ -51,9 +51,9 @@ export default function HomeAboutTeaser() {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.45, ease: [0.16, 1, 0.3, 1] as const }}
             >
-              Fokus membangun website dan aplikasi web yang cepat,
-              terstruktur, dan mudah dikembangkan — dari frontend
-              sampai integrasi backend.
+              I focus on building websites and web apps that are fast,
+              well-structured, and easy to maintain — from the frontend
+              through backend integration.
             </motion.p>
 
             <motion.div
@@ -62,8 +62,8 @@ export default function HomeAboutTeaser() {
               animate={inView ? { opacity: 1 } : {}}
               transition={{ duration: 0.7, delay: 0.6 }}
             >
-              <Link href="/about" className="btn">tentang saya</Link>
-              <Link href="/contact" className="btn btn-ghost">hubungi saya →</Link>
+              <Link href="/about" className="btn">about me</Link>
+              <Link href="/contact" className="btn btn-ghost">get in touch →</Link>
             </motion.div>
           </div>
 
@@ -75,9 +75,9 @@ export default function HomeAboutTeaser() {
             transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
           >
             {[
-              { num: '7',      label: 'Project dibangun' },
-              { num: '3',      label: 'Bahasa utama: PHP, JS, Python' },
-              { num: '2026',   label: 'Sedang menjalani PKL' },
+              { num: '7',      label: 'Projects built' },
+              { num: '3',      label: 'Main languages: PHP, JS, Python' },
+              { num: '2026',   label: 'Currently interning' },
             ].map(({ num, label }) => (
               <div key={label} className="home-about__stat">
                 <span className="home-about__stat-num display-italic">{num}</span>
@@ -94,7 +94,7 @@ export default function HomeAboutTeaser() {
         <div className="home-about__footer">
           <div className="divider" />
           <p className="label home-about__footer-text">
-            portofolio — {new Date().getFullYear()}
+            portfolio — {new Date().getFullYear()}
           </p>
         </div>
       </div>

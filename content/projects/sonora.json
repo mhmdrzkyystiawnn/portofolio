@@ -6,19 +6,19 @@
   "type": "web app",
   "status": "live",
   "stack": ["TypeScript", "React 19", "Vite", "Tailwind CSS 4", "Express.js 5", "Drizzle ORM", "PostgreSQL", "Zod", "Last.fm API", "iTunes API"],
-  "description": "Platform discovery musik yang menggabungkan data Last.fm dan iTunes Search API: pencarian lagu, artis, dan genre, rekomendasi, sampai deteksi rilisan baru — dibangun sebagai monorepo Turborepo dengan API Express terpisah dari frontend React.",
+  "description": "A music discovery platform that combines Last.fm and iTunes Search API data: song, artist, and genre search, recommendations, and new-release detection — built as a Turborepo monorepo with an Express API separate from the React frontend.",
   "featured": false,
   "image": "/images/sonora.png",
   "link": null,
   "github": "https://github.com/mhmdrzkyystiawnn/sonora",
-  "challenge": "Menggabungkan dua API eksternal berkualitas data tidak konsisten: Last.fm sering melengkapi gambar atau tanggal rilisan dengan nilai placeholder, sementara iTunes punya preview audio tapi metadata terbatas. Tanpa strategi gabungan, UI mudah tampil rusak atau kosong.",
-  "solution": "Lapisan integrasi per-provider dengan pola fallback dua arah (gambar Last.fm, jika kosong ambil dari iTunes; preview audio selalu dari iTunes), normalisasi data di service layer sebelum sampai ke client, kontrak request/response divalidasi Zod yang dipakai bersama oleh API dan frontend lewat package shared, serta auth Argon2 + JWT httpOnly cookie yang dilindungi express-rate-limit dan dimonitor Sentry.",
+  "challenge": "Combining two external APIs with inconsistent data quality: Last.fm often fills images or release dates with placeholder values, while iTunes has audio previews but limited metadata. Without a combined strategy, the UI easily breaks or shows empty states.",
+  "solution": "A per-provider integration layer with a two-way fallback pattern (images from Last.fm, falling back to iTunes when empty; audio previews always from iTunes), data normalization in the service layer before it reaches the client, request/response contracts validated with Zod shared by the API and frontend through a shared package, and Argon2 + httpOnly-cookie JWT auth protected by express-rate-limit and monitored with Sentry.",
   "highlights": [
-    "Integrasi ganda Last.fm + iTunes Search API dengan pola fallback untuk gambar, preview audio, dan metadata",
-    "Deteksi rilisan baru (release checker) termasuk penanganan data placeholder Last.fm seperti tanggal 1 Jan 1970",
-    "Auth stateless: hashing password Argon2 + JWT via httpOnly cookie, dilindungi rate limiting",
-    "Skema Zod 4 dipakai bersama frontend dan backend sebagai satu sumber kebenaran kontrak API",
-    "Pengujian berlapis: Vitest + Supertest untuk API, Testing Library untuk komponen React"
+    "Dual Last.fm + iTunes Search API integration with fallback patterns for images, audio previews, and metadata",
+    "New-release detection (release checker), including handling Last.fm placeholder data such as 1 Jan 1970 dates",
+    "Stateless auth: Argon2 password hashing + JWT via httpOnly cookie, protected by rate limiting",
+    "Zod 4 schemas shared by frontend and backend as a single source of truth for API contracts",
+    "Layered testing: Vitest + Supertest for the API, Testing Library for React components"
   ],
   "created_at": "2026-08-09T00:00:00Z"
 }

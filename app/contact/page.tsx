@@ -89,20 +89,20 @@ export default function ContactPage() {
 
       if (res.status === 429) {
         const retryAfter = Number(res.headers.get('Retry-After')) || 0
-        const menit = Math.ceil(retryAfter / 60)
+        const minutes = Math.ceil(retryAfter / 60)
         setErrorMessage(
-          menit > 0
-            ? `terlalu banyak pesan. coba lagi dalam ${menit} menit.`
-            : 'terlalu banyak pesan. coba lagi nanti.',
+          minutes > 0
+            ? `too many messages. try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`
+            : 'too many messages. try again later.',
         )
       } else if (res.status === 400) {
-        setErrorMessage('pesan tidak valid — periksa kembali isianmu.')
+        setErrorMessage('invalid message — please check your input.')
       } else {
-        setErrorMessage('gagal mengirim. coba lagi atau hubungi lewat email langsung.')
+        setErrorMessage('failed to send. try again or contact me directly by email.')
       }
       setFormState('error')
     } catch {
-      setErrorMessage('gagal mengirim. coba lagi atau hubungi lewat email langsung.')
+      setErrorMessage('failed to send. try again or contact me directly by email.')
       setFormState('error')
     }
   }
@@ -125,7 +125,7 @@ export default function ContactPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            kontak — mari bicara
+            contact — let&apos;s talk
           </motion.p>
 
           <motion.div
@@ -142,8 +142,8 @@ export default function ContactPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
           >
-            punya ide atau<br />
-            <em className="display-italic">project untuk dibahas?</em>
+            have an idea or<br />
+            <em className="display-italic">a project to discuss?</em>
           </motion.h1>
 
           <motion.p
@@ -152,8 +152,8 @@ export default function ContactPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.7 }}
           >
-            Terbuka untuk kolaborasi, project freelance,<br />
-            atau sekadar diskusi soal teknologi web.
+            Open to collaboration, freelance projects,<br />
+            or just a chat about web technology.
           </motion.p>
         </div>
       </section>
@@ -166,7 +166,7 @@ export default function ContactPage() {
             {/* ── FORM ── */}
             <div className="contact-form-wrap">
               <Reveal>
-                <p className="label contact-section-label">— kirim pesan</p>
+                <p className="label contact-section-label">— send a message</p>
               </Reveal>
 
               {formState === 'sent' ? (
@@ -178,27 +178,27 @@ export default function ContactPage() {
                 >
                   <div className="contact-form__success-mark" aria-hidden="true" />
                   <h2 className="display-italic contact-form__success-title">
-                    pesan terkirim.
+                    message sent.
                   </h2>
                   <p className="contact-form__success-sub">
-                    Terima kasih. Saya akan membalas dalam 1–2 hari kerja.
-                    Sementara menunggu, silakan lihat project lain dulu.
+                    Thank you. I&apos;ll get back to you within 1–2 business days.
+                    In the meantime, feel free to browse my other projects.
                   </p>
                   <div style={{ display: 'flex', gap: '0.75rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
                     <button
                       className="btn btn-ghost"
                       onClick={() => resetForm()}
                     >
-                      kirim pesan lain
+                      send another message
                     </button>
-                    <Link href="/projects" className="btn">lihat project →</Link>
+                    <Link href="/projects" className="btn">view projects →</Link>
                   </div>
                 </motion.div>
               ) : (
                 <form className="contact-form" onSubmit={handleSubmit} noValidate>
                   {/* Honeypot — tersembunyi dari manusia, hanya bot yang mengisinya */}
                   <div aria-hidden="true" style={{ position: 'absolute', left: '-9999px', top: '-9999px' }}>
-                    <label htmlFor="website">jangan isi field ini</label>
+                    <label htmlFor="website">do not fill this field</label>
                     <input
                       id="website"
                       type="text"
@@ -214,13 +214,13 @@ export default function ContactPage() {
                   <Reveal delay={0.05}>
                     <div className="contact-form__field">
                       <label className="contact-form__label label" htmlFor="name">
-                        namamu
+                        your name
                       </label>
                       <input
                         id="name"
                         type="text"
                         className="contact-form__input"
-                        placeholder="nama lengkap"
+                        placeholder="full name"
                         value={name}
                         onChange={e => setName(e.target.value)}
                         required
@@ -239,7 +239,7 @@ export default function ContactPage() {
                         id="email"
                         type="email"
                         className="contact-form__input"
-                        placeholder="alamat email aktif"
+                        placeholder="active email address"
                         value={email}
                         onChange={e => setEmail(e.target.value)}
                         required
@@ -252,19 +252,19 @@ export default function ContactPage() {
                   <Reveal delay={0.15}>
                     <div className="contact-form__field">
                       <label className="contact-form__label label" htmlFor="message">
-                        pesanmu
+                        your message
                       </label>
                       <textarea
                         id="message"
                         className="contact-form__textarea"
-                        placeholder="jelaskan kebutuhan atau idemu..."
+                        placeholder="describe your needs or idea..."
                         value={message}
                         onChange={e => setMessage(e.target.value)}
                         required
                         rows={6}
                       />
                       <span className="contact-form__char-count label">
-                        {message.length} karakter
+                        {message.length} characters
                       </span>
                     </div>
                   </Reveal>
@@ -279,10 +279,10 @@ export default function ContactPage() {
                       {formState === 'sending' ? (
                         <>
                           <span className="contact-form__spinner" aria-hidden="true" />
-                          mengirim...
+                          sending...
                         </>
                       ) : (
-                        'kirim pesan →'
+                        'send message →'
                       )}
                     </button>
                   </Reveal>
@@ -304,7 +304,7 @@ export default function ContactPage() {
               {/* Email langsung */}
               <Reveal delay={0.1}>
                 <div className="contact-sidebar__section">
-                  <p className="label contact-section-label">— atau email langsung</p>
+                  <p className="label contact-section-label">— or email directly</p>
                   <a
                     href="mailto:mhmdddrzkyyyy@gmail.com"
                     className="contact-email-link display-italic"
@@ -319,7 +319,7 @@ export default function ContactPage() {
               {/* Sosial media */}
               <div className="contact-sidebar__section">
                 <Reveal>
-                  <p className="label contact-section-label">— temukan aku di</p>
+                  <p className="label contact-section-label">— find me on</p>
                 </Reveal>
 
                 <div className="contact-social">
@@ -352,10 +352,10 @@ export default function ContactPage() {
                   <div className="contact-availability__dot" aria-hidden="true" />
                   <div>
                     <p className="label contact-availability__status">
-                      tersedia untuk project baru
+                      available for new projects
                     </p>
                     <p className="contact-availability__note">
-                      Estimasi respons: 1–2 hari kerja
+                      Typical response: 1–2 business days
                     </p>
                   </div>
                 </div>
@@ -372,8 +372,8 @@ export default function ContactPage() {
           <Reveal>
             <blockquote className="contact-closing-quote">
               <p className="display-italic">
-                respons tercepat lewat email &mdash;<br />
-                biasanya dibalas dalam 1&ndash;2 hari kerja.
+                the fastest response is by email &mdash;<br />
+                usually within 1&ndash;2 business days.
               </p>
             </blockquote>
           </Reveal>

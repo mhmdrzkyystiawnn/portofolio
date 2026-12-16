@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
   const { name, email, message } = parsed.data
 
   const html = `
-    <p><strong>Nama:</strong> ${escapeHtml(name)}</p>
+    <p><strong>Name:</strong> ${escapeHtml(name)}</p>
     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
     <hr />
     <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
@@ -69,10 +69,10 @@ export async function POST(request: NextRequest) {
 
   try {
     const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL ?? 'Portofolio <onboarding@resend.dev>',
+      from: process.env.CONTACT_FROM_EMAIL ?? 'Portfolio <onboarding@resend.dev>',
       to: [toEmail],
       replyTo: email,
-      subject: `Pesan baru dari ${name} — portofolio`,
+      subject: `New message from ${name} — portfolio`,
       html,
     })
 

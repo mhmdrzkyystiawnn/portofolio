@@ -6,20 +6,20 @@
   "type": "web app",
   "status": "live",
   "stack": ["TypeScript", "NestJS", "React", "Vite", "Ant Design", "Prisma", "PostgreSQL RLS", "Zod", "Turborepo", "Docker"],
-  "description": "Rebuild greenfield platform internal multi-tenant dari monolit PHP legacy (SMARTJMP) ke stack modern: API NestJS modular monolith, SPA React + Ant Design, dan PostgreSQL dengan Row-Level Security untuk isolasi data antar organisasi. Dikerjakan selama PKL dengan fokus pada modul Facility Management di atas primitif CORE.",
+  "description": "A greenfield rebuild of a multi-tenant internal platform from a legacy PHP monolith (SMARTJMP) to a modern stack: a modular-monolith NestJS API, a React + Ant Design SPA, and PostgreSQL with Row-Level Security for data isolation between organizations. Built during an internship, with a focus on the Facility Management module on top of CORE primitives.",
   "featured": false,
   "image": "/images/core-talos.png",
   "link": null,
   "github": null,
-  "challenge": "Monolit PHP legacy sulit dikembangkan: autentikasi md5, pola EAV, dan god-class CRUD. Rebuild harus jalan tanpa runtime coupling ke sistem produksi yang masih hidup, tanpa migrasi data di fase awal, dan tetap menjaga perilaku bisnis legacy yang sudah diverifikasi.",
-  "solution": "Rebuild bertahap dalam 7 fase (auth, RBAC, multi-org, users/team, data table, newsfeed, event) di atas skema Postgres baru. Multi-tenancy pakai Postgres RLS dengan koneksi sebagai role non-superuser; auth JWT access+refresh + bcrypt; validasi Zod dibagikan ke API dan web lewat package shared; modul Event dibangun murni di atas primitif CORE sebagai bukti platform mudah diperluas.",
+  "challenge": "The legacy PHP monolith was hard to evolve: md5 authentication, EAV patterns, and god-class CRUD. The rebuild had to run without runtime coupling to the still-live production system, with no data migration in the initial phase, while preserving verified legacy business behavior.",
+  "solution": "A phased rebuild across 7 stages (auth, RBAC, multi-org, users/team, data tables, newsfeed, events) on a new Postgres schema. Multi-tenancy uses Postgres RLS with connections made as a non-superuser role; auth uses JWT access + refresh tokens with bcrypt; Zod validation is shared between the API and web app through a shared package; the Event module was built purely on CORE primitives as proof that the platform is easy to extend.",
   "highlights": [
-    "Kontribusi utama saat PKL: modul Facility Management di atas primitif CORE, termasuk resolusi 27 temuan UX dalam satu batch perbaikan",
-    "Multi-tenancy via Postgres RLS — aplikasi selalu konek sebagai role non-superuser tanpa BYPASSRLS",
-    "Translasi legacy: md5 → bcrypt + JWT, EAV → kolom bertipe + JSONB, god-class CRUD → service per modul + protokol list-query",
-    "Soft-delete lifecycle ACTIVE → ARCHIVED → TRASHED, tanpa hard delete",
-    "StorageService lokal/S3 dengan private bucket + presigned URL, key-only di database",
-    "Modul pertama (Event) dibangun tanpa kode platform baru — validasi desain API primitives"
+    "Primary internship contribution: the Facility Management module on top of CORE primitives, including resolving 27 UX findings in a single fix batch",
+    "Multi-tenancy via Postgres RLS — the app always connects as a non-superuser role without BYPASSRLS",
+    "Legacy translation: md5 → bcrypt + JWT, EAV → typed columns + JSONB, god-class CRUD → per-module services + a list-query protocol",
+    "Soft-delete lifecycle ACTIVE → ARCHIVED → TRASHED, with no hard deletes",
+    "Local/S3 StorageService with a private bucket + presigned URLs, storing only keys in the database",
+    "The first module (Event) was built without new platform code — validating the API primitives design"
   ],
   "created_at": "2026-07-13T00:00:00Z"
 }

@@ -5,11 +5,11 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 
 const LINES = [
-  'halaman ini tidak ditemukan.',
-  'kemungkinan tautannya salah,',
-  'atau halamannya sudah dipindah.',
-  'silakan kembali ke halaman utama',
-  'atau lihat daftar project.',
+  'this page could not be found.',
+  'the link may be wrong,',
+  'or the page has moved.',
+  'please head back to the homepage',
+  'or browse the project list.',
 ]
 
 export default function NotFound() {
@@ -50,7 +50,7 @@ export default function NotFound() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
         >
-          halaman tidak ditemukan
+          page not found
         </motion.p>
 
         {/* Garis dekoratif */}
@@ -93,8 +93,8 @@ export default function NotFound() {
           animate={visibleLines >= LINES.length ? { opacity: 1 } : {}}
           transition={{ duration: 0.7, delay: 0.3 }}
         >
-          <Link href="/" className="btn">← kembali ke home</Link>
-          <Link href="/projects" className="btn btn-ghost">lihat project →</Link>
+          <Link href="/" className="btn">← back to home</Link>
+          <Link href="/projects" className="btn btn-ghost">view projects →</Link>
         </motion.div>
 
       </div>

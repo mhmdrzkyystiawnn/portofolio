@@ -28,7 +28,7 @@ export default function ProjectDetailClient({ project }: { project: ProjectFull 
       {/* Back */}
       <div className="container project-detail__back">
         <motion.div initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.2 }}>
-          <Link href="/projects" className="project-detail__back-link label">← semua project</Link>
+          <Link href="/projects" className="project-detail__back-link label">← all projects</Link>
         </motion.div>
       </div>
 
@@ -69,7 +69,7 @@ export default function ProjectDetailClient({ project }: { project: ProjectFull 
             <motion.div className="project-detail__links" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.7, delay: 0.7 }}>
               {project.link && (
                 <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn">
-                  kunjungi situs →
+                  visit site →
                 </a>
               )}
               {project.github && (
@@ -126,13 +126,13 @@ export default function ProjectDetailClient({ project }: { project: ProjectFull 
           <div className="project-detail__grid">
             <div>
               <Reveal>
-                <p className="label" style={{ marginBottom: '1rem', color: 'var(--color-ink-500)' }}>— tentang project</p>
+                <p className="label" style={{ marginBottom: '1rem', color: 'var(--color-ink-500)' }}>— about the project</p>
                 <p className="project-detail__body">{project.description}</p>
               </Reveal>
               {project.challenge && (
                 <Reveal delay={0.1}>
                   <div className="project-detail__qa">
-                    <p className="label project-detail__qa-label">tantangan</p>
+                    <p className="label project-detail__qa-label">challenge</p>
                     <p className="project-detail__body">{project.challenge}</p>
                   </div>
                 </Reveal>
@@ -140,7 +140,7 @@ export default function ProjectDetailClient({ project }: { project: ProjectFull 
               {project.solution && (
                 <Reveal delay={0.15}>
                   <div className="project-detail__qa">
-                    <p className="label project-detail__qa-label">solusi</p>
+                    <p className="label project-detail__qa-label">solution</p>
                     <p className="project-detail__body">{project.solution}</p>
                   </div>
                 </Reveal>
@@ -176,8 +176,8 @@ export default function ProjectDetailClient({ project }: { project: ProjectFull 
         <div className="container">
           <div className="divider" />
           <div className="project-detail__footer-links">
-            <Link href="/projects" className="btn btn-ghost">← semua project</Link>
-            <Link href="/contact" className="btn">hubungi saya →</Link>
+            <Link href="/projects" className="btn btn-ghost">← all projects</Link>
+            <Link href="/contact" className="btn">get in touch →</Link>
           </div>
         </div>
       </footer>

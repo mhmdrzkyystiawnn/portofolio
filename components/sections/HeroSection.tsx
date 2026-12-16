@@ -87,7 +87,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
   const typewriterText = useTypewriter(
-    ['web developer.', 'frontend developer.', 'pelajar smk pplg.', 'pembelajar setia.'],
+    ['web developer.', 'frontend developer.', 'vocational student.', 'lifelong learner.'],
     75,
     2200
   )
@@ -114,7 +114,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
         >
           {/* Label atas */}
           <motion.p variants={fadeUpVariants} className="label hero__label">
-            portofolio — {new Date().getFullYear()}
+            portfolio — {new Date().getFullYear()}
           </motion.p>
 
           {/* Garis dekoratif */}
@@ -137,7 +137,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
               className="label"
               style={{ color: 'var(--color-ink-500)', marginRight: '0.5rem' }}
             >
-              saya adalah
+              i am
             </span>
             <span className="hero__typewriter">
               {typewriterText}
@@ -147,14 +147,14 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
 
           {/* Deskripsi singkat */}
           <motion.p variants={fadeUpVariants} className="hero__desc">
-            Membangun website yang cepat, rapi, dan mudah digunakan &mdash;<br />
-            dari sisi tampilan sampai ke backend.
+            Building fast, polished, and easy-to-use websites &mdash;<br />
+            from the interface all the way to the backend.
           </motion.p>
 
           {/* CTA */}
           <motion.div variants={fadeUpVariants} className="hero__actions">
-            <Link href="/projects" className="btn">lihat project</Link>
-            <Link href="/about" className="btn btn-ghost">tentang saya →</Link>
+            <Link href="/projects" className="btn">view projects</Link>
+            <Link href="/about" className="btn btn-ghost">about me →</Link>
           </motion.div>
 
           {/* Ink drop dekoratif */}
@@ -176,7 +176,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
             {photoUrl ? (
               <Image
                 src={photoUrl}
-                alt="Foto profil"
+                alt="Profile photo"
                 fill
                 sizes="320px"
                 style={{ objectFit: 'cover' }}
@@ -184,7 +184,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
               />
             ) : (
               <div className="hero__photo-placeholder" aria-hidden="true">
-                <span className="label">foto belum diunggah</span>
+                <span className="label">photo not uploaded</span>
               </div>
             )}
           </div>
@@ -200,7 +200,7 @@ export default function HeroSection({ photoUrl }: { photoUrl?: string | null }) 
         animate={{ opacity: 1 }}
         transition={{ delay: 2.2, duration: 0.8 }}
         className="hero__scroll-indicator"
-        aria-label="scroll ke bawah"
+        aria-label="scroll down"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

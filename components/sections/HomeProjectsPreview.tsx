@@ -35,13 +35,13 @@ export default function HomeProjectsPreview({ projects }: { projects: ProjectMet
           <Reveal>
             <p className="label home-section__num">02</p>
             <h2 className="display home-section__title">
-              project<br />
-              <em className="display-italic">pilihan.</em>
+              selected<br />
+              <em className="display-italic">projects.</em>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <Link href="/projects" className="btn btn-ghost home-section__see-all">
-              semua project →
+              all projects →
             </Link>
           </Reveal>
         </div>

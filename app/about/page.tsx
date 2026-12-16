@@ -1,6 +1,5 @@
 'use client'
 
-import Image from "next/image";
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Link from 'next/link'
@@ -106,7 +105,7 @@ export default function AboutPage() {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            tentang — siapa saya
+            about — who i am
           </motion.p>
 
           <motion.div
@@ -123,8 +122,8 @@ export default function AboutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] as const }}
           >
-            Siapa<br />
-            <em className="display-italic">saya ini?</em>
+            Who<br />
+            <em className="display-italic">am I?</em>
           </motion.h1>
 
           <motion.p
@@ -141,24 +140,23 @@ export default function AboutPage() {
       {/* ── CHAPTER 01 — ASAL MUASAL ── */}
       <section className="about__section">
         <div className="container-narrow">
-          <ChapterDivider num="01" title="asal muasal" />
+          <ChapterDivider num="01" title="origins" />
 
           <Reveal delay={0.1}>
             <p className="about__body">
-              Saya Muhamad Rizky Setiawan, lahir dan tinggal di Bogor.
-              Sekarang duduk di kelas jurusan Pengembangan Perangkat Lunak
-              dan Gim, SMK Amaliah Ciawi, dengan fokus pada pengembangan
-              aplikasi web modern.
+              I&apos;m Muhamad Rizky Setiawan, born and raised in Bogor.
+              I&apos;m currently in the Software Engineering and Game
+              Development program at SMK Amaliah Ciawi, focusing on
+              modern web application development.
             </p>
           </Reveal>
 
           <Reveal delay={0.2}>
             <p className="about__body">
-              Yang paling saya sukai dari pekerjaan ini adalah melihat ide
-              berubah menjadi produk yang benar-benar bisa dipakai orang.
-              Karena itu saya tertarik pada frontend, backend, database,
-              sekaligus pengalaman pengguna — ketiganya saling terhubung
-              dalam satu produk utuh.
+              What I enjoy most about this work is seeing an idea turn
+              into a product people can actually use. That&apos;s why I&apos;m
+              drawn to frontend, backend, databases, and user experience
+              — all connected in one complete product.
             </p>
           </Reveal>
         </div>
@@ -167,38 +165,38 @@ export default function AboutPage() {
       {/* ── CHAPTER 02 — PERJALANAN ── */}
       <section className="about__section">
         <div className="container-narrow">
-          <ChapterDivider num="02" title="perjalanan" />
+          <ChapterDivider num="02" title="journey" />
 
           <div className="about__timeline">
             {[
               {
                 year: '2024',
-                event: 'Mengenal HTML, CSS, dan dasar pengembangan web melalui sekolah.',
+                event: 'Got to know HTML, CSS, and the basics of web development through school.',
                 accent: false,
               },
               {
                 year: '2024',
-                event: 'Membangun website pertama untuk tugas dan project sekolah.',
+                event: 'Built my first website for school assignments and projects.',
                 accent: false,
               },
               {
                 year: '2025',
-                event: 'Mulai mendalami JavaScript, React, dan Next.js.',
+                event: 'Started going deeper into JavaScript, React, and Next.js.',
                 accent: true,
               },
               {
                 year: '2025',
-                event: 'Mengembangkan berbagai project pribadi dan mempelajari full-stack development.',
+                event: 'Built various personal projects and learned full-stack development.',
                 accent: false,
               },
               {
                 year: '2026',
-                event: 'Menjalani praktik kerja lapangan (PKL) dan terlibat dalam pengembangan aplikasi web nyata.',
+                event: 'Doing an internship (PKL) and contributing to real web application development.',
                 accent: true,
               },
               {
-                year: 'kini',
-                event: 'Terus belajar membangun produk digital yang lebih kompleks dan bermanfaat.',
+                year: 'now',
+                event: 'Continuing to learn and build more complex, useful digital products.',
                 accent: false,
               },
             ].map(({ year, event, accent }, i) => (
@@ -217,13 +215,13 @@ export default function AboutPage() {
       {/* ── CHAPTER 03 — KEAHLIAN ── */}
       <section className="about__section">
         <div className="container-narrow">
-          <ChapterDivider num="03" title="keahlian" />
+          <ChapterDivider num="03" title="skills" />
 
           <div className="about__skills-grid">
             <div>
               <Reveal>
                 <p className="label" style={{ marginBottom: '1.5rem', color: 'var(--color-ink-500)' }}>
-                  — teknologi
+                  — technologies
                 </p>
               </Reveal>
               {[
@@ -248,7 +246,7 @@ export default function AboutPage() {
             <div>
               <Reveal>
                 <p className="label" style={{ marginBottom: '1.5rem', color: 'var(--color-ink-500)' }}>
-                  — rekayasa &amp; desain
+                  — engineering &amp; design
                 </p>
               </Reveal>
               {[
@@ -267,22 +265,21 @@ export default function AboutPage() {
       {/* ── CHAPTER 04 — FOKUS SAAT INI ── */}
       <section className="about__section">
         <div className="container-narrow">
-          <ChapterDivider num="04" title="fokus saat ini" />
+          <ChapterDivider num="04" title="current focus" />
 
           <Reveal delay={0.1}>
             <p className="about__body">
-              Saat ini saya fokus mempelajari Next.js, TypeScript, Node.js,
-              Laravel, dan teknologi full-stack lainnya — sambil aktif
-              membangun project pribadi sebagai sarana belajar paling
-              efektif bagi saya.
+              I&apos;m currently focused on learning Next.js, TypeScript, Node.js,
+              Laravel, and other full-stack technologies — while actively
+              building personal projects as my most effective way to learn.
             </p>
           </Reveal>
 
           <Reveal delay={0.2}>
             <p className="about__body">
-              Di luar web, saya mulai menekuni AI, Python, dan pengolahan
-              data. Prinsip yang saya pegang sederhana: teknologi baru
-              berguna kalau ia menyelesaikan masalah nyata.
+              Beyond the web, I&apos;ve started exploring AI, Python, and data
+              processing. The principle I hold is simple: a new technology
+              is useful only if it solves a real problem.
             </p>
           </Reveal>
         </div>
@@ -295,16 +292,16 @@ export default function AboutPage() {
             <div className="about__closing-inner">
               <div className="divider-short" />
               <p className="display-italic about__closing-text">
-                Terbuka untuk diskusi, kolaborasi,<br />
-                dan peluang project baru.
+                Open to discussions, collaboration,<br />
+                and new project opportunities.
               </p>
               <p className="about__body" style={{ marginTop: '1.25rem' }}>
-                Kalau mau bertukar pengalaman seputar teknologi atau punya
-                ide yang ingin dibangun, silakan hubungi saya.
+                If you&apos;d like to exchange ideas about technology or have
+                something you want to build, feel free to reach out.
               </p>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-                <Link href="/contact" className="btn">hubungi saya</Link>
-                <Link href="/projects" className="btn btn-ghost">lihat project →</Link>
+                <Link href="/contact" className="btn">get in touch</Link>
+                <Link href="/projects" className="btn btn-ghost">view projects →</Link>
               </div>
             </div>
           </Reveal>

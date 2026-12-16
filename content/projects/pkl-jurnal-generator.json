@@ -1,24 +1,24 @@
 {
   "id": "081f2465-9798-4347-b6ee-ae0d7c6ef3c9",
   "slug": "pkl-jurnal-generator",
-  "title": "PKL Jurnal Generator",
+  "title": "Internship Journal Generator",
   "year": "2026",
   "type": "CLI tool",
   "status": "live",
   "stack": ["Python", "Gemini API", "Git", "python-dotenv"],
-  "description": "CLI Python yang mengubah aktivitas coding harian dari beberapa repo git menjadi draf laporan jurnal PKL lewat Gemini API — dari pengumpulan diff, filtering file sampah, sampai penulisan jurnal mingguan yang terorganisir otomatis. Dibuat untuk mengotomatisasi laporan PKL-nya sendiri.",
+  "description": "A Python CLI that turns daily coding activity across multiple git repos into internship journal drafts via the Gemini API — from collecting diffs and filtering junk files to automatically writing organized weekly journals. Built to automate its own internship reports.",
   "featured": false,
   "image": "/images/pkl-jurnal-generator.png",
   "link": null,
   "github": "https://github.com/mhmdrzkyystiawnn/tools-ai-recap-work-summary",
-  "challenge": "Menulis jurnal harian secara manual itu repetitif dan gampang terlewat, tapi merangkum raw git diff mentah langsung ke AI juga bermasalah: diff penuh file lock dan hasil build memboros token, dan menjalankan ulang script di hari yang sama akan menghasilkan entri duplikat serta pemborosan panggilan API.",
-  "solution": "Pipeline multi-tahap: kumpulkan commit hari ini via git log, ambil selective diff hanya untuk file kode utama setelah membuang lock file dan folder build, lalu token guard memotong konteks ke batas aman sebelum dikirim ke Gemini. Deteksi perubahan tidak menebak dari waktu file (mtime), melainkan menyimpan hash isi diff antar run sehingga hanya perubahan benar-benar baru yang dilaporkan. Entri duplikat dihari sama otomatis di-skip untuk hemat API, output ditambahkan ke file jurnal per minggu yang terorganisir per bulan, dan penjadwalan bisa lewat cron/Task Scheduler atau mode built-in.",
+  "challenge": "Writing daily journal entries manually is repetitive and easy to skip, but summarizing raw git diffs directly with AI is problematic too: diffs full of lock files and build artifacts waste tokens, and re-running the script on the same day produces duplicate entries and wasted API calls.",
+  "solution": "A multi-stage pipeline: collect today's commits via git log, take selective diffs only for primary code files after discarding lock files and build folders, then a token guard trims the context to a safe limit before sending it to Gemini. Change detection doesn't guess from file modification time (mtime); it stores a hash of the diff content between runs so only genuinely new changes are reported. Duplicate entries on the same day are skipped automatically to save API calls, output is appended to weekly journal files organized by month, and scheduling can run via cron/Task Scheduler or a built-in mode.",
   "highlights": [
-    "Pipeline lengkap: git log → selective diff → filtering → token guard 12 ribu karakter → rangkuman Gemini",
-    "Deteksi perubahan berbasis hash isi diff, bukan mtime — tahan false positive dari git checkout/pull/auto-format",
-    "Idempoten: run duplikat di hari yang sama tidak memanggil API lagi, dengan opsi --force untuk regenerate",
-    "Output terstruktur otomatis: folder per bulan, file per minggu, marker HTML comment sebagai state",
-    "Penjadwalan fleksibel: cron/Windows Task Scheduler atau mode --schedule bawaan"
+    "Complete pipeline: git log → selective diff → filtering → 12k-character token guard → Gemini summary",
+    "Change detection based on diff content hashes, not mtime — resistant to false positives from git checkout/pull/auto-format",
+    "Idempotent: duplicate runs on the same day no longer call the API, with a --force option to regenerate",
+    "Automatically structured output: a folder per month, a file per week, HTML comment markers as state",
+    "Flexible scheduling: cron/Windows Task Scheduler or the built-in --schedule mode"
   ],
   "created_at": "2026-08-16T00:00:00Z"
 }

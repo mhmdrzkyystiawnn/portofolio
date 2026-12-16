@@ -2,8 +2,8 @@ import { getAllProjects } from '@/lib/data'
 import ProjectsListClient from './ProjectsListClient'
 
 export const metadata = {
-  title: 'Project',
-  description: 'Hal-hal yang pernah kubangun — dari yang serius sampai yang iseng.',
+  title: 'Projects',
+  description: 'The things I have built — from serious work to playful experiments.',
 }
 
 export default async function ProjectsPage() {
