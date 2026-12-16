@@ -3,6 +3,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import Link from 'next/link'
+import { technologies, engineeringDesign, type Skill } from '@/lib/skills'
 
 // ── Reveal wrapper — muncul saat masuk viewport ───────────────
 function Reveal({
@@ -69,23 +70,14 @@ function ChapterDivider({ num, title }: { num: string; title: string }) {
 }
 
 // ── Skill item ────────────────────────────────────────────────
-function SkillItem({ label, level }: { label: string; level: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-40px' })
-
+function SkillItem({ label, level }: Skill) {
   return (
-    <div ref={ref} className="about__skill">
+    <div className="about__skill">
       <div className="about__skill-header">
         <span className="about__skill-label label">{label}</span>
-        <span className="about__skill-pct label">{level}%</span>
-      </div>
-      <div className="about__skill-track">
-        <motion.div
-          className="about__skill-fill"
-          initial={{ width: 0 }}
-          animate={inView ? { width: `${level}%` } : {}}
-          transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] as const }}
-        />
+        <span className="about__skill-level label" data-level={level}>
+          {level}
+        </span>
       </div>
     </div>
   )
@@ -224,22 +216,8 @@ export default function AboutPage() {
                   — technologies
                 </p>
               </Reveal>
-              {[
-                { label: 'React / Next.js', level: 90 },
-                { label: 'TypeScript', level: 80 },
-                { label: 'CSS / Tailwind / Bootstrap', level: 60 },
-                { label: 'Node.js', level: 52 },
-                { label: 'NestJS', level: 60 },
-                { label: 'Python', level: 60 },
-                { label: 'Pandas', level: 50 },
-                { label: 'NumPy', level: 50 },
-                { label: 'LLM AI Engineering', level: 20 },
-                { label: 'Flutter', level: 30 },
-                { label: 'Framer Motion', level: 48 },
-                { label: 'Laravel', level: 68 },
-                { label: 'Git & Version Control', level: 75 },
-              ].map((s) => (
-                <SkillItem key={s.label} {...s} />
+              {technologies.map((skill) => (
+                <SkillItem key={skill.label} {...skill} />
               ))}
             </div>
 
@@ -249,13 +227,8 @@ export default function AboutPage() {
                   — engineering &amp; design
                 </p>
               </Reveal>
-              {[
-                { label: 'UI / UX Design', level: 65 },
-                { label: 'REST API', level: 70 },
-                { label: 'Database Design', level: 60 },
-                { label: 'Problem Solving', level: 75 },
-              ].map((s) => (
-                <SkillItem key={s.label} {...s} />
+              {engineeringDesign.map((skill) => (
+                <SkillItem key={skill.label} {...skill} />
               ))}
             </div>
           </div>
